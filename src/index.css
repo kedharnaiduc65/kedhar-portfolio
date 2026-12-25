@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  /* Exact luxury editorial beige & muted-red palette */
+  --color-warm-beige: #F5F0E6;
+  --color-cream: #FFF9F0;
+  --color-terracotta: #C66A52;
+  --color-muted-red: #A8443F;
+  --color-burgundy: #702F35;
+  --color-dusty-rose: #E8C9C3;
+  --color-charcoal: #302B29;
+  --color-white: #FFFFFF;
+
+  /* Derived subtle surface & hairline tokens strictly from the palette */
+  --color-blush-surface: #F3E5E1;
+  --color-charcoal-soft: #59504C;
+  --color-charcoal-muted: #766B66;
+  --color-hairline: rgba(48, 43, 41, 0.10);
+  --color-hairline-strong: rgba(48, 43, 41, 0.18);
+  --color-terracotta-soft: rgba(198, 106, 82, 0.14);
+  --color-burgundy-soft: rgba(112, 47, 53, 0.10);
+
+  /* Editorial typography: Playfair Display headings + Inter body */
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Refined soft shadows */
+  --shadow-editorial: 0 28px 65px -28px rgba(48, 43, 41, 0.18), 0 4px 16px -6px rgba(48, 43, 41, 0.05);
+  --shadow-soft: 0 14px 36px -18px rgba(48, 43, 41, 0.14);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: var(--color-warm-beige);
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Slow organic breathing gradient animation shared across sections */
+@keyframes heroGradientBreath {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Home editorial warm canvas */
+.editorial-hero-canvas {
+  background-color: #F5F0E6;
+  background-image:
+    radial-gradient(62% 56% at 14% 18%, rgba(255, 249, 240, 0.96) 0%, rgba(255, 249, 240, 0.45) 48%, transparent 78%),
+    radial-gradient(54% 52% at 86% 22%, rgba(232, 201, 195, 0.56) 0%, rgba(232, 201, 195, 0.16) 52%, transparent 80%),
+    radial-gradient(48% 46% at 76% 86%, rgba(198, 106, 82, 0.14) 0%, rgba(232, 201, 195, 0.10) 52%, transparent 76%),
+    radial-gradient(42% 42% at 22% 84%, rgba(243, 224, 219, 0.52) 0%, transparent 74%),
+    linear-gradient(125deg, #FFF9F0 0%, #F5F0E6 38%, #F4E6E1 70%, #EFE3D7 100%);
+  background-size: 140% 140%;
+  animation: heroGradientBreath 22s ease-in-out infinite;
+}
+
+/* Coordinated alternating editorial section backgrounds */
+.section-canvas-cream {
+  background-color: #FFF9F0;
+  background-image:
+    radial-gradient(56% 48% at 86% 14%, rgba(232, 201, 195, 0.34) 0%, transparent 72%),
+    radial-gradient(48% 44% at 12% 86%, rgba(245, 240, 230, 0.90) 0%, transparent 76%),
+    linear-gradient(180deg, #FFF9F0 0%, #F8F2E8 100%);
+  background-size: 130% 130%;
+  animation: heroGradientBreath 28s ease-in-out infinite;
+}
+
+.section-canvas-beige {
+  background-color: #F5F0E6;
+  background-image:
+    radial-gradient(56% 48% at 14% 16%, rgba(255, 249, 240, 0.88) 0%, transparent 72%),
+    radial-gradient(52% 48% at 88% 84%, rgba(232, 201, 195, 0.38) 0%, transparent 74%),
+    linear-gradient(180deg, #F5F0E6 0%, #EFE5DB 100%);
+  background-size: 130% 130%;
+  animation: heroGradientBreath 30s ease-in-out infinite;
+}
+
+.section-canvas-blush {
+  background-color: #F4E9E5;
+  background-image:
+    radial-gradient(56% 48% at 16% 18%, rgba(255, 249, 240, 0.84) 0%, transparent 72%),
+    radial-gradient(50% 46% at 86% 80%, rgba(198, 106, 82, 0.12) 0%, transparent 74%),
+    linear-gradient(180deg, #F5EAE6 0%, #F5F0E6 100%);
+  background-size: 130% 130%;
+  animation: heroGradientBreath 28s ease-in-out infinite;
+}
+
+/* Fine tactile editorial paper grain overlay (zero external requests) */
+.paper-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.52'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: 0.048;
+  mix-blend-mode: multiply;
+}
+
+/* Subtle architectural editorial paper grid lines */
+.editorial-grid-texture {
+  background-image:
+    linear-gradient(to right, rgba(48, 43, 41, 0.026) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 43, 41, 0.026) 1px, transparent 1px);
+  background-size: 76px 76px;
+}
+
+/* Organic silk blob shapes for gentle background motion */
+@keyframes organicMorph {
+  0%, 100% {
+    border-radius: 58% 42% 54% 46% / 48% 58% 42% 52%;
+  }
+  50% {
+    border-radius: 44% 56% 42% 58% / 56% 44% 58% 42%;
+  }
+}
+
+.organic-blob {
+  animation: organicMorph 18s ease-in-out infinite;
+}
+
+/* Rotating subtle terracotta-rose hairline glow around portrait frame */
+@property --frame-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spinFrameBorder {
+  from {
+    --frame-angle: 0deg;
+  }
+  to {
+    --frame-angle: 360deg;
+  }
+}
+
+.portrait-animated-border {
+  background: conic-gradient(
+    from var(--frame-angle),
+    rgba(232, 201, 195, 0.35) 0deg,
+    rgba(198, 106, 82, 0.85) 55deg,
+    rgba(168, 68, 63, 0.55) 95deg,
+    rgba(255, 249, 240, 0.72) 150deg,
+    rgba(232, 201, 195, 0.35) 220deg,
+    rgba(112, 47, 53, 0.62) 290deg,
+    rgba(232, 201, 195, 0.35) 360deg
+  );
+  animation: spinFrameBorder 11s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-hero-canvas,
+  .section-canvas-cream,
+  .section-canvas-beige,
+  .section-canvas-blush,
+  .organic-blob {
+    animation: none;
+  }
+  .portrait-animated-border {
+    animation: none;
+    background: linear-gradient(135deg, #E8C9C3, #C66A52, #702F35);
+  }
+}
+
+/* Refined thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F0E6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(112, 47, 53, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(112, 47, 53, 0.48);
+}
